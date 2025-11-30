@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contacto – Celestia SAS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo"><img src="assets/logo-celestia.jpg"></div>
+
+    <nav class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="soluciones.html">Soluciones</a>
+      <a href="empresa.html">Empresa</a>
+      <a href="soporte.html">Soporte</a>
+      <a href="contacto.html"><strong>Contacto</strong></a>
+    </nav>
+
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="es">ES</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="container">
+
+  <section>
+    <h1 data-i18n="contact.title">Contacto</h1>
+    <p data-i18n="contact.subtitle">Completá este formulario y te respondemos hoy.</p>
+  </section>
+
+  <div class="card">
+
+    <form id="contact-form">
+
+      <label data-i18n="contact.name">Nombre</label>
+      <input id="contact-nombre" type="text" required>
+
+      <label data-i18n="contact.email">Email</label>
+      <input id="contact-email" type="email" required>
+
+      <label data-i18n="contact.phone">Teléfono</label>
+      <input id="contact-telefono" type="text">
+
+      <label data-i18n="contact.message">Mensaje</label>
+      <textarea id="contact-mensaje" required></textarea>
+
+      <button type="submit" class="btn-primary">
+        <span data-i18n="contact.send">Enviar mensaje</span> →
+      </button>
+
+    </form>
+
+  </div>
+
+</main>
+
+<footer>
+  © Celestia Gestión. Todos los derechos reservados.
+</footer>
+
+<script src="scripts.js"></script>
+</body>
+</html>
