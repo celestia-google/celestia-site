@@ -107,3 +107,58 @@ if (document.getElementById("contact-form")) {
       "mailto:soporte@celestia.com?subject=Contacto desde web&body=" + body;
   });
 }
+
+/* ============================
+   WIZARD EMPLEO (empleo.html)
+============================ */
+if (document.getElementById("wizard-next")) {
+  let empleoStep = 1;
+  const totalEmpleoSteps = 3;
+
+  function updateEmpleoWizard() {
+    document.querySelectorAll(".wizard-step").forEach(x => {
+      x.classList.toggle("active", Number(x.dataset.step) === empleoStep);
+    });
+    document.querySelectorAll(".step-pill").forEach(x => {
+      x.classList.toggle("active", Number(x.dataset.stepPill) === empleoStep);
+    });
+
+    document.getElementById("wizard-prev").style.opacity =
+      empleoStep === 1 ? ".5" : "1";
+
+    document.getElementById("wizard-next").style.display =
+      empleoStep < 3 ? "inline-flex" : "none";
+
+    document.getElementById("empleo-enviar").style.display =
+      empleoStep === 3 ? "inline-flex" : "none";
+  }
+
+  document.getElementById("wizard-prev").onclick = e => {
+    e.preventDefault();
+    if (empleoStep > 1) empleoStep--;
+    updateEmpleoWizard();
+  };
+
+  document.getElementById("wizard-next").onclick = e => {
+    e.preventDefault();
+    if (empleoStep < 3) empleoStep++;
+    updateEmpleoWizard();
+  };
+
+  document.getElementById("empleo-enviar").onclick = () => {
+    const nombre = document.getElementById("empleo-nombre").value;
+    const email = document.getElementById("empleo-email").value;
+    const cargo = document.getElementById("empleo-cargo").value;
+
+    window.location.href =
+      "mailto:comercial@celestia.com.ar?subject=Postulación Celestia&body=Nombre: "
+      + nombre + "%0AEmail: " + email + "%0ACargo: " + cargo;
+  };
+
+  updateEmpleoWizard();
+}
+
+
+
+
+
