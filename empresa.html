@@ -4,88 +4,68 @@
   <meta charset="UTF-8">
   <title>Empresa – Celestia SAS</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-<header>
-  <div class="container nav">
-    <div class="logo"><img src="img/logo-celestia.jpg>
-
-    <nav class="nav-links">
-      <a href="index.html">Inicio</a>
-      <a href="soluciones.html">Soluciones</a>
-      <a href="empresa.html"><strong>Empresa</strong></a>
-      <a href="soporte.html">Soporte</a>
-      <a href="contacto.html">Contacto</a>
-    </nav>
-
-    <div class="lang-switch">
-      <button class="lang-btn active" data-lang="es">ES</button>
-      <button class="lang-btn" data-lang="en">EN</button>
-    </div>
-  </div>
-</header>
+<div id="header-container"></div>
 
 <main class="container">
 
   <section>
     <h1>Empresa</h1>
-    <p>Somos un equipo técnico con foco en resultados.</p>
-  </section>
-
-  <!-- WIZARD -->
-  <section>
 
     <div class="card">
 
-      <h2>Proceso de contratación</h2>
+      <h2>Quiénes somos</h2>
+      <p>
+        Celestia SAS acompaña a empresas mayoristas, distribuidoras y organizaciones con depósitos
+        a mejorar su operación, sistemas y soporte técnico.
+      </p>
 
-      <div class="steps" style="display:flex; gap:.5rem; margin-bottom:1rem;">
-        <div class="step-pill active" data-step-pill="1">Paso 1</div>
-        <div class="step-pill" data-step-pill="2">Paso 2</div>
-        <div class="step-pill" data-step-pill="3">Paso 3</div>
-      </div>
+      <p>
+        Combinamos experiencia en infraestructura, desarrollo, redes, IoT y automatización.
+        Trabajamos con enfoque en claridad técnica, responsabilidad y respeto por la operación.
+      </p>
 
-      <!-- Step 1 -->
-      <div class="wizard-step active" data-step="1">
-        <h3>Cómo trabajamos</h3>
-        <p>Valoramos claridad técnica y pensamiento crítico.</p>
-      </div>
+      <h3>Nuestros valores</h3>
+      <ul style="padding-left:1.2rem; color:#E3E8EF; font-size:.9rem;">
+        <li>Honestidad técnica</li>
+        <li>Pensamiento crítico</li>
+        <li>Claridad y precisión</li>
+        <li>Respeto por la operación</li>
+        <li>Responsabilidad y seguimiento</li>
+      </ul>
 
-      <!-- Step 2 -->
-      <div class="wizard-step" data-step="2">
-        <h3>Sobre vos</h3>
-        <form>
-          <input type="text" placeholder="Nombre completo">
-          <input type="email" placeholder="Correo">
-          <input type="text" placeholder="Rol">
-        </form>
-      </div>
-
-      <!-- Step 3 -->
-      <div class="wizard-step" data-step="3">
-        <h3>Muestra de trabajo</h3>
-        <input type="file">
-        <textarea placeholder="Mensaje adicional"></textarea>
-      </div>
-
-      <div style="margin-top:1rem; display:flex; justify-content:space-between;">
-        <button id="wizard-prev" class="btn-primary" style="opacity:.6;">←</button>
-        <button id="wizard-next" class="btn-primary">→</button>
-      </div>
+      <button class="btn-primary" onclick="location.href='empleo.html'" style="margin-top:1rem;">
+        Quiero trabajar con Celestia →
+      </button>
 
     </div>
-
   </section>
 
 </main>
 
-<footer>
-  © Celestia SAS. Todos los derechos reservados.
-</footer>
+<div id="footer-container"></div>
+<script>
+  fetch("header.html")
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById("header-container").innerHTML = html;
+      // Ahora sí inicializamos JS
+      const script = document.createElement("script");
+      script.src = "js/scripts.js";
+      document.body.appendChild(script);
+    });
 
-<script src="js/scripts.js"></script>
+  fetch("footer.html")
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById("footer-container").innerHTML = html;
+    });
+</script>
+
 </body>
 </html>

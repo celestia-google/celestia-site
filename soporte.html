@@ -9,24 +9,7 @@
 
 <body>
 
-<header>
-  <div class="container nav">
-    <div class="logo"><img src="img/logo-celestia>
-
-    <nav class="nav-links">
-      <a href="index.html">Inicio</a>
-      <a href="soluciones.html">Soluciones</a>
-      <a href="empresa.html">Empresa</a>
-      <a href="soporte.html"><strong>Soporte</strong></a>
-      <a href="contacto.html">Contacto</a>
-    </nav>
-
-    <div class="lang-switch">
-      <button class="lang-btn active" data-lang="es">ES</button>
-      <button class="lang-btn" data-lang="en">EN</button>
-    </div>
-  </div>
-</header>
+<div id="header-container"></div>
 
 
 <main class="container">
@@ -65,9 +48,25 @@
 
 </main>
 
-<footer>
-  © Celestia SAS. Todos los derechos reservados.
-</footer>
+<div id="footer-container"></div>
+
+<script>
+  // Header
+  fetch("header.html")
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById("header-container").innerHTML = html;
+    })
+    .catch(e => console.error("Error cargando header:", e));
+
+  // Footer
+  fetch("footer.html")
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById("footer-container").innerHTML = html;
+    })
+    .catch(e => console.error("Error cargando footer:", e));
+</script>
 
 <script src="js/scripts.js"></script>
 </body>

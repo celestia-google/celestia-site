@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Trabajar en Celestia – Celestia SAS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div id="header-container"></div>
+
+<main class="container">
+
+  <section>
+    <div class="card">
+
+      <h1>Trabajar en Celestia</h1>
+      <p style="color:#E3E8EF;">
+        Completá los tres pasos para enviarnos tu postulación.
+      </p>
+
+      <!-- STEP PILLS -->
+      <div class="steps">
+        <div class="step-pill active" data-step-pill="1">Paso 1 · Qué buscamos</div>
+        <div class="step-pill" data-step-pill="2">Paso 2 · Tus datos</div>
+        <div class="step-pill" data-step-pill="3">Paso 3 · Prueba</div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="wizard-step active" data-step="1">
+        <h2>Qué buscamos</h2>
+        <p>
+          Personas con pensamiento crítico, claridad técnica
+          y responsabilidad sobre lo que hacen.
+        </p>
+        <ul style="padding-left:1.2rem; color:#E3E8EF; font-size:.9rem;">
+          <li>Comunicación clara</li>
+          <li>Pensamiento práctico</li>
+          <li>Documentación mínima</li>
+          <li>Respeto por el cliente</li>
+        </ul>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="wizard-step" data-step="2">
+
+        <h2>Tus datos</h2>
+
+        <form id="empleo-form-datos">
+
+          <label>Nombre completo</label>
+          <input id="empleo-nombre" required>
+
+          <label>Email</label>
+          <input id="empleo-email" type="email" required>
+
+          <label>Teléfono</label>
+          <input id="empleo-telefono">
+
+          <label>Ciudad</label>
+          <input id="empleo-ciudad">
+
+          <label>Cargo al que aplicás</label>
+          <select id="empleo-cargo">
+            <option>Soporte Técnico</option>
+            <option>Dev .NET</option>
+            <option>Redes & Infraestructura</option>
+            <option>IoT & Automatización</option>
+            <option>Data / BI</option>
+            <option>Administración</option>
+            <option>Comercial / Ventas</option>
+            <option>Implementaciones</option>
+            <option>Logística / WMS</option>
+            <option>Otro</option>
+          </select>
+
+          <label>Formación</label>
+          <textarea id="empleo-formacion"></textarea>
+
+          <label>Experiencia laboral resumida</label>
+          <textarea id="empleo-experiencia"></textarea>
+
+          <label>Adjuntá tu análisis DISC (PDF)</label>
+          <input type="file" id="empleo-disc" accept="application/pdf">
+        </form>
+
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="wizard-step" data-step="3">
+        <h2>Prueba de trabajo</h2>
+
+        <form id="empleo-form-prueba">
+          <label>Adjuntar archivo</label>
+          <input type="file" id="empleo-prueba-archivo">
+
+          <label>Descripción de la prueba</label>
+          <textarea id="empleo-prueba-descripcion"></textarea>
+
+          <label>Comentarios adicionales</label>
+          <textarea id="empleo-prueba-comentarios"></textarea>
+        </form>
+
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="wizard-actions" style="display:flex; justify-content:space-between; margin-top:1rem;">
+        <button class="btn-ghost" id="wizard-prev" style="opacity:.5;">← Anterior</button>
+        <button class="btn-primary" id="wizard-next">Siguiente →</button>
+        <button class="btn-primary" id="empleo-enviar" style="display:none;">Enviar →</button>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-container"></div>
+
+<script>
+  // Header
+  fetch("header.html")
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById("header-container").innerHTML = html;
+
+      // cargar scripts.js cuando el header ya existe
+      const script = document.createElement("script");
+      script.src = "js/scripts.js";
+      document.body.appendChild(script);
+    });
+
+  // Footer
+  fetch("footer.html")
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById("footer-container").innerHTML = html;
+    });
+</script>
+
+</body>
+</html>

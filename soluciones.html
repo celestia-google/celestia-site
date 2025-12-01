@@ -4,61 +4,70 @@
   <meta charset="UTF-8">
   <title>Soluciones – Celestia SAS</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-<header>
-  <div class="container nav">
-    <div class="logo"><img src="img/logo-celestia.jpg"></div>
-
-    <nav class="nav-links">
-      <a href="index.html">Inicio</a>
-      <a href="soluciones.html"><strong>Soluciones</strong></a>
-      <a href="empresa.html">Empresa</a>
-      <a href="soporte.html">Soporte</a>
-      <a href="contacto.html">Contacto</a>
-    </nav>
-
-    <div class="lang-switch">
-      <button class="lang-btn active" data-lang="es">ES</button>
-      <button class="lang-btn" data-lang="en">EN</button>
-    </div>
-  </div>
-</header>
-
+<div id="header-container"></div>
 
 <main class="container">
 
   <section>
     <h1>Soluciones</h1>
 
-    <div class="card">
-      <h3>Gestión de stock y depósitos</h3>
-      <p>Control, trazabilidad, movimientos e inventarios inteligentes.</p>
-    </div>
+    <div class="grid grid-3">
 
-    <div class="card">
-      <h3>Soporte IT y monitoreo</h3>
-      <p>Tickets unificados, SLA y reportes ejecutivos.</p>
-    </div>
+      <div class="card">
+        <h3>Gestión de stock y depósitos</h3>
+        <p>
+          Control de ubicaciones, movimientos y trazabilidad.
+          Menos diferencias de inventario, más decisiones basadas en datos.
+        </p>
+      </div>
 
-    <div class="card">
-      <h3>Integración y automatización</h3>
-      <p>IoT, APIs, conectores, flujos y automatizaciones.</p>
-    </div>
+      <div class="card">
+        <h3>Soporte IT y Monitoreo</h3>
+        <p>
+          Mesa de ayuda, monitoreo de servicios y acompañamiento técnico.
+          Dejá de sufrir incidencias repetitivas.
+        </p>
+      </div>
 
+      <div class="card">
+        <h3>Integración y Automatización</h3>
+        <p>
+          Conectamos sistemas, sensores e información de campo
+          para que los procesos fluyan sin fricción.
+        </p>
+      </div>
+
+    </div>
   </section>
 
 </main>
 
+<div id="footer-container"></div>
 
-<footer>
-  © Celestia Celestia. Todos los derechos reservados.
-</footer>
+<script>
+  // Header
+  fetch("header.html")
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById("header-container").innerHTML = html;
 
-<script src="scripts.js"></script>
+      // cargar scripts.js DESPUÉS del header
+      const script = document.createElement("script");
+      script.src = "js/scripts.js";
+      document.body.appendChild(script);
+    });
+
+  // Footer
+  fetch("footer.html")
+    .then(r => r.text())
+    .then(html => document.getElementById("footer-container").innerHTML = html);
+</script>
+
 </body>
 </html>
-
