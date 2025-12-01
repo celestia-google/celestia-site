@@ -57,6 +57,11 @@ header {
   width: auto;
 }
 
+.celestia-logo img {
+  height: 40px;
+  width: auto;
+}
+
 .nav-links {
   display: flex;
   gap: 1.5rem;
